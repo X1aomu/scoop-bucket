@@ -1,0 +1,5 @@
+# Scoop is Windows-only and its formatjson/checkver helpers write CRLF.
+# Git stores LF in the repository while checking out CRLF on Windows.
+* text=auto eol=crlf
+*.yml text eol=lf
+*.yaml text eol=lf
