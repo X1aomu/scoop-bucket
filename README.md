@@ -1,0 +1,33 @@
+# scoop-bucket
+
+Personal [Scoop](https://scoop.sh) bucket for customized and personal Windows application manifests.
+
+## Usage
+
+```powershell
+scoop bucket add x1aomu https://github.com/X1aomu/scoop-bucket
+scoop install x1aomu/<manifest>
+```
+
+## Manifests
+
+### `git-nossh-nogpg`
+
+Customized manifest based on `main/git` (PortableGit for Windows) with two changes:
+
+- Omits the bundled GnuPG / `pinentry` shims (`gpg`, `gpg-agent`, `gpgconf`, `gpg-connect-agent`, `pinentry`) from `bin`.
+- Removes bundled OpenSSH and GnuPG executables (and `usr/lib/{ssh,gnupg}`) during `pre_install`, while keeping shared `msys-*.dll` libraries untouched.
+
+This prevents Git for Windows from shadowing external OpenSSH (e.g. Win32-OpenSSH) and GnuPG (e.g. Gpg4win) both in Windows `PATH` and in Git's internal `PATH` / Git Bash.
+
+#### Switching from `main/git`
+
+Uninstall `main/git` first so Scoop removes the legacy GPG shims, then install from this bucket:
+
+```powershell
+scoop uninstall git
+scoop install x1aomu/git-nossh-nogpg
+```
+
+> [!NOTE]
+> The install path becomes `~/scoop/apps/git-nossh-nogpg/current`. Update any direct path references such as `CLAUDE_CODE_GIT_BASH_PATH`.
