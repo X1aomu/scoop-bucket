@@ -31,3 +31,7 @@ scoop install x1aomu/git-nossh-nogpg
 
 > [!NOTE]
 > The install path becomes `~/scoop/apps/git-nossh-nogpg/current`. Update any direct path references such as `CLAUDE_CODE_GIT_BASH_PATH`.
+
+### `npiperelay`
+
+Maintained [albertony/npiperelay](https://github.com/albertony/npiperelay) fork (replaces `extras/npiperelay`, which tracks `jstarks/npiperelay` `0.1.0`). Install with `scoop install x1aomu/npiperelay`.
