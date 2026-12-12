@@ -6,8 +6,9 @@ Personal [Scoop](https://scoop.sh) bucket for customized and personal Windows ap
 
 ```powershell
 scoop bucket add x1aomu https://github.com/X1aomu/scoop-bucket
-scoop install x1aomu/<manifest>
 ```
+
+Then run `scoop install x1aomu/<manifest>`.
 
 ## Manifests
 
@@ -34,4 +35,8 @@ scoop install x1aomu/git-nossh-nogpg
 
 ### `npiperelay`
 
-Maintained [albertony/npiperelay](https://github.com/albertony/npiperelay) fork (replaces `extras/npiperelay`, which tracks `jstarks/npiperelay` `0.1.0`). Install with `scoop install x1aomu/npiperelay`.
+Maintained [albertony/npiperelay](https://github.com/albertony/npiperelay) fork (replaces `extras/npiperelay`, which tracks `jstarks/npiperelay` `0.1.0`).
+
+```powershell
+scoop install x1aomu/npiperelay
+```
