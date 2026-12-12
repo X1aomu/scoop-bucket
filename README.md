@@ -23,12 +23,13 @@ This prevents Git for Windows from shadowing external OpenSSH (e.g. Win32-OpenSS
 
 #### Switching from `main/git`
 
-Uninstall `main/git` first so Scoop removes the legacy GPG shims, then install from this bucket:
-
 ```powershell
-scoop uninstall git
 scoop install x1aomu/git-nossh-nogpg
+scoop uninstall git
+scoop reset git-nossh-nogpg
 ```
+
+`scoop reset` restores `GIT_INSTALL_ROOT` and Start Menu shortcuts, which `scoop uninstall git` removes unconditionally.
 
 > [!NOTE]
 > The install path becomes `~/scoop/apps/git-nossh-nogpg/current`. Update any direct path references such as `CLAUDE_CODE_GIT_BASH_PATH`.
